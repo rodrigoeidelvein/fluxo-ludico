@@ -16,6 +16,8 @@ interface Props {
   sizes?: string;
   /** `contain` mostra o post inteiro (lightbox); `cover` recorta para preencher. */
   fit?: 'cover' | 'contain';
+  /** Classe object-position (ex.: `object-[20%_50%]`) para ajustar o recorte em `cover`. */
+  position?: string;
   /** Legenda em mono no canto inferior do placeholder, como no protótipo. */
   caption?: string;
   class?: string;
@@ -27,6 +29,7 @@ const {
   src,
   sizes = '100vw',
   fit = 'cover',
+  position,
   caption,
   class: className = '',
 } = Astro.props;
@@ -51,7 +54,7 @@ const tintClass: Record<Tint, string> = {
         sizes={sizes}
         class:list={[
           'absolute inset-0 h-full w-full',
-          fit === 'contain' ? 'object-contain' : 'object-cover',
+          fit === 'contain' ? 'object-contain' : ['object-cover', position],
         ]}
       />
     </div>

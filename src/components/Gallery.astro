@@ -11,7 +11,7 @@ import { gallery } from '../data/content';
       gallery.map((photo, i) => (
         <button
           type="button"
-          class="block cursor-pointer"
+          class:list={['block cursor-pointer', photo.wide && 'col-span-2']}
           data-gallery-item={i}
           aria-label={`Abrir foto: ${photo.alt}`}
         >
@@ -19,8 +19,9 @@ import { gallery } from '../data/content';
             alt={photo.alt}
             tint={photo.tint}
             src={photo.src}
-            sizes="(min-width: 1200px) 375px, 33vw"
-            class="aspect-[4/5] w-full rounded-media"
+            position={photo.position}
+            sizes={photo.wide ? '(min-width: 1200px) 770px, 66vw' : '(min-width: 1200px) 375px, 33vw'}
+            class:list={['w-full rounded-media', photo.wide ? 'h-full' : 'aspect-[4/5]']}
           />
         </button>
       ))

@@ -1,13 +1,19 @@
 /**
- * Conteúdo da home. Copy final conforme o handoff. Galeria e Instagram usam as
- * artes reais; hero e equipe usam fotos da equipe.
+ * Conteúdo da home. Copy final conforme o handoff. Galeria mistura as artes do
+ * Instagram com fotos da oficina de malabarismo; hero e equipe usam fotos da equipe.
  */
 
 import type { ImageMetadata } from 'astro';
+import equipeLubaMalabares from '../assets/photos/equipe-luba-malabares.jpg';
 import equipeLubaPinturaFacial from '../assets/photos/equipe-luba-pintura-facial.jpg';
 import equipeRodrigoBaloes from '../assets/photos/equipe-rodrigo-baloes.jpg';
+import equipeRodrigoMalabares from '../assets/photos/equipe-rodrigo-malabares.jpg';
 import esculturasDeBalao from '../assets/photos/esculturas-de-balao.jpg';
+import malabaresBolinhasRodrigo from '../assets/photos/malabares-bolinhas-rodrigo.jpg';
+import malabaresClavesDupla from '../assets/photos/malabares-claves-dupla.jpg';
 import oficinaEscolaColagem from '../assets/photos/oficina-escola-colagem.jpg';
+import oficinaMalabarismoArremesso from '../assets/photos/oficina-malabarismo-arremesso.jpg';
+import oficinaMalabarismoCriancas from '../assets/photos/oficina-malabarismo-criancas.jpg';
 import oficinaMalabarismoEscolas from '../assets/photos/oficina-malabarismo-escolas.jpg';
 import pinturaBaloesFestas from '../assets/photos/pintura-baloes-festas.jpg';
 import pinturaFacialDesenhos from '../assets/photos/pintura-facial-desenhos.jpg';
@@ -45,7 +51,21 @@ export const services = [
   },
 ];
 
-export const gallery: { alt: string; tint: Tint; src: ImageMetadata }[] = [
+export interface GalleryPhoto {
+  alt: string;
+  tint: Tint;
+  src: ImageMetadata;
+  /**
+   * Ocupa duas colunas da grade, para fotos horizontais. A altura acompanha as
+   * fotos 4:5 da mesma linha, então sempre complete a linha com uma foto normal.
+   */
+  wide?: boolean;
+  /** Ajuste do recorte na grade (classe object-position do Tailwind). */
+  position?: string;
+}
+
+/** Fotos da grade da galeria, na ordem em que aparecem. */
+export const gallery: GalleryPhoto[] = [
   {
     alt: 'Pinturas faciais da Fluxo Lúdico: unicórnios, Sonic, Pikachu, Stitch e desenhos nas mãos das crianças',
     tint: 'tint-coral',
@@ -60,6 +80,42 @@ export const gallery: { alt: string; tint: Tint; src: ImageMetadata }[] = [
     alt: 'Oficina em escola: recreadores fazendo malabarismo com as crianças no pátio — movimento, aprendizado e diversão',
     tint: 'tint-green',
     src: oficinaEscolaColagem,
+  },
+  {
+    alt: 'Oficina de malabarismo: Luba e Rodrigo ensinando as crianças a lançar bolinhas sobre o tapete de circo',
+    tint: 'tint-yellow',
+    src: oficinaMalabarismoCriancas,
+    wide: true,
+  },
+  {
+    alt: 'Criança lança uma bolinha de malabares para o alto enquanto Luba e Rodrigo acompanham',
+    tint: 'tint-green',
+    src: oficinaMalabarismoArremesso,
+    position: 'object-[20%_50%]',
+  },
+];
+
+/** Fotos que só aparecem no lightbox, depois das da grade ("ver todas as fotos"). */
+export const galleryExtras: GalleryPhoto[] = [
+  {
+    alt: 'Luba e Rodrigo passando claves de malabares coloridas no ar, sobre o tapete de circo',
+    tint: 'tint-coral',
+    src: malabaresClavesDupla,
+  },
+  {
+    alt: 'Rodrigo fazendo malabarismo com três bolinhas, de frente para Luba com a camiseta da Fluxo Lúdico',
+    tint: 'tint-blue',
+    src: malabaresBolinhasRodrigo,
+  },
+  {
+    alt: 'Rodrigo sorrindo com bambolês no ombro e a bolsa de claves da oficina de malabarismo',
+    tint: 'tint-green',
+    src: equipeRodrigoMalabares,
+  },
+  {
+    alt: 'Luba com bambolês no ombro e a bolsa de claves da oficina de malabarismo',
+    tint: 'tint-blue',
+    src: equipeLubaMalabares,
   },
 ];
 
@@ -80,8 +136,8 @@ export const testimonials = [
 ];
 
 export const team: { name: string; role: string; tint: Tint; src: ImageMetadata }[] = [
-  { name: 'Luba', role: 'Pintura facial', tint: 'tint-blue', src: equipeLubaPinturaFacial },
-  { name: 'Rodrigo', role: 'Balões', tint: 'tint-green', src: equipeRodrigoBaloes },
+  { name: 'Luba', role: 'Pintura facial e malabares', tint: 'tint-blue', src: equipeLubaPinturaFacial },
+  { name: 'Rodrigo', role: 'Balões e malabares', tint: 'tint-green', src: equipeRodrigoBaloes },
 ];
 
 export const instagramPosts: { alt: string; tint: Tint; src: ImageMetadata }[] = [

@@ -1,6 +1,8 @@
 ---
 import Photo from './Photo.astro';
-import { gallery } from '../data/content';
+import { gallery, galleryExtras } from '../data/content';
+
+const photos = [...gallery, ...galleryExtras];
 ---
 
 <dialog
@@ -10,7 +12,7 @@ import { gallery } from '../data/content';
 >
   <div class="flex items-center justify-between text-paper">
     <p class="font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
-      <span data-lightbox-index>1</span> / {gallery.length}
+      <span data-lightbox-index>1</span> / {photos.length}
     </p>
     <button
       type="button"
@@ -22,7 +24,7 @@ import { gallery } from '../data/content';
 
   <div class="mt-2" data-lightbox-stage>
     {
-      gallery.map((photo, i) => (
+      photos.map((photo, i) => (
         <Photo
           alt={photo.alt}
           tint={photo.tint}
