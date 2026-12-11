@@ -18,6 +18,20 @@ import { testimonials } from '../data/content';
               />
               <span class="font-mono text-[11px] font-medium text-muted-on-dark uppercase">
                 {item.author}
+                {item.place && <> · {item.place}</>}
+                {item.link && (
+                  <>
+                    {' · '}
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener"
+                      class="normal-case underline underline-offset-2 hover:text-yellow"
+                    >
+                      {item.link.label}
+                    </a>
+                  </>
+                )}
               </span>
             </footer>
           </blockquote>

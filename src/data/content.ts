@@ -120,17 +120,25 @@ export const galleryExtras: GalleryPhoto[] = [
 ];
 
 /** PENDENTE: depoimentos com nome e foto reais. */
-export const testimonials = [
+export const testimonials: {
+  quote: string;
+  author: string;
+  /** Local (texto) ou link externo exibido após o nome. */
+  place?: string;
+  link?: { href: string; label: string };
+  avatarClass: string;
+}[] = [
   {
     quote:
       'Chegaram antes da hora, montaram tudo e as crianças ficaram hipnotizadas com o malabarismo. Melhor decisão da festa.',
-    author: 'Juliana R. · Ipanema',
+    author: 'Juliana R.',
+    place: 'Ipanema',
     avatarClass: 'bg-coral',
   },
   {
-    quote:
-      'Aniversário de 4 anos com 22 crianças e nenhum choro. Equipe atenciosa e paciente com os pequenos.',
-    author: 'Marcos A. · Canoas',
+    quote: 'Maravilhosos! Super comprometidos e animados!',
+    author: 'Simone Gavillon',
+    link: { href: 'https://www.instagram.com/bubblebeats.club/', label: '@bubblebeats.club' },
     avatarClass: 'bg-green',
   },
 ];
